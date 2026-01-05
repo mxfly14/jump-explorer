@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "jump-explorer"
+version = "0.1.0"
+description = "Explore and visualize images from the JUMP Cell Painting dataset."
+authors = ["Maxime Sanchez"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://example.com"
+repository = "https://example.com"
+keywords = ["JUMP", "cell-painting", "image", "visualization"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+numpy = "*"
+pandas = "*"
+matplotlib = "*"
+opencv-python = "*"
+rdkit = "*"
+ipykernel = "^7.1.0"
+fastparquet = "^2025.12.0"
+
+[[tool.poetry.packages]]
+include = "jump_explorer"
+from = "src"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
