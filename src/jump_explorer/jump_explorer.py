@@ -6,8 +6,10 @@ import matplotlib.pyplot as plt
 from rdkit import Chem
 from rdkit.Chem import Draw
 
+from jump_explorer.base_explorer import BaseImageExplorer
 
-class JumpExplorer:
+
+class JumpExplorer(BaseImageExplorer):
     """
     Class to explore and visualize images from the JUMP cell painting dataset.
     """
@@ -47,11 +49,12 @@ class JumpExplorer:
 
         self.figsize = (15, 10)
 
-    def __len__(self) -> int:
-        return len(self.df)
-
-    def __repr__(self) -> str:
-        return f"JUMPExplorer with {len(self.df)} images"
+        super().__init__(
+            df=self.df,
+            metadata_columns=self.metadata_columns,
+            default_title_metadata=["Source", "Batch", "Plate", "Well", "PlateType"],
+            image_label="images",
+        )
 
     @staticmethod
     def _create_metadata_dict(df: pd.DataFrame) -> dict:
@@ -162,13 +165,6 @@ class JumpExplorer:
             axs[0].set_title(title)
         if plot_perturbations:
             self._plot_perturbation(idx, axs)
-
-    def _generate_plot_title(self, idx: int, title_metadata: list[str]) -> str:
-        return " | ".join(
-            f"{col}: {self.df.loc[idx, self.metadata_columns[col]]}"
-            for col in title_metadata
-            if col in self.metadata_columns
-        )
 
     def _setup_plot(self, plot_channels: bool, plot_perturbations: bool):
         if plot_channels:

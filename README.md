@@ -9,6 +9,8 @@ JUMP Explorer is a small utility for exploring and visualizing images from the J
 - Render merged 5-channel images or per-channel views
 - Display perturbation details for compounds, ORF, or CRISPR plates
 - Filter and sample images by metadata fields
+- Analyze embeddings with `EmbeddingManager`
+- Explore RxRx3 core images with `Rxrx3CoreExplorer`
 
 ## Installation
 
@@ -36,6 +38,30 @@ jump_explo.plot_images(max_images=3)
 jump_explo.plot_images(max_images=2, plot_channels=True, plot_perturbations=True)
 ```
 
+## RxRx3 Core Quick Start
+
+```python
+from jump_explorer import Rxrx3CoreExplorer
+
+rxrx = Rxrx3CoreExplorer()
+rxrx.plot_images(max_images=3)
+rxrx.view_rgb6_grid(
+    rxrx.df.sample(9)["image_id"].to_list(),
+    figsize=(6, 6),
+    title="Sample RxRx3 images",
+)
+```
+
+## EmbeddingManager Quick Start
+
+```python
+from jump_explorer import EmbeddingManager
+
+manager = EmbeddingManager(df="/path/to/metadata.parquet", entity="well")
+manager.load("embeddings", "/path/to/embeddings.npy")
+manager.plot_dimensionality_reduction("embeddings", reduction_method="PCA")
+```
+
 ## Default Data Paths
 
 By default, `JumpExplorer()` uses the following locations:
@@ -44,6 +70,11 @@ By default, `JumpExplorer()` uses the following locations:
 - Metadata table: `/projects/cpjump1/jump/metadata/complete_metadata.csv`
 
 Override them by passing paths when you instantiate the class.
+
+By default, `Rxrx3CoreExplorer()` uses:
+
+- Channels table: `/projects/imagesets5/rxrx3_core/image_channels_genes.parquet`
+- Metadata table: `/projects/imagesets5/rxrx3_core/rxrx3_metadata_genes.csv`
 
 ## Useful Methods
 
