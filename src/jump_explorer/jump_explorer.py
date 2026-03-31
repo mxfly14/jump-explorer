@@ -196,6 +196,7 @@ class JumpExplorer(BaseImageExplorer):
         title_metadata: list[str] | None = None,
         plot_channels: bool = False,
         plot_perturbations: bool = False,
+        save_path: str | Path | None = None,
         **metadata_filters,
     ) -> None:
 
@@ -215,11 +216,12 @@ class JumpExplorer(BaseImageExplorer):
             if count >= max_images:
                 break
             title = self._generate_plot_title(idx, title_metadata)
-            _, axs = self._setup_plot(plot_channels, plot_perturbations)
+            fig, axs = self._setup_plot(plot_channels, plot_perturbations)
             self._plot_single_image(idx, axs, plot_channels, plot_perturbations, title)
             if plot_channels:
-                plt.suptitle(title)
-            plt.tight_layout()
+                fig.suptitle(title)
+            fig.tight_layout()
+            self._save_figure(fig, save_path)
             plt.show()
             count += 1
 
@@ -228,6 +230,7 @@ class JumpExplorer(BaseImageExplorer):
         num_rows: int = 2,
         num_cols: int = 2,
         plot_title: bool = True,
+        save_path: str | Path | None = None,
         **metadata_filters,
     ) -> None:
         """
@@ -236,6 +239,7 @@ class JumpExplorer(BaseImageExplorer):
         Parameters:
         - n (int): Number of rows and columns in the grid.
         - plot_title (bool): Whether to plot the title of the figure.
+        - save_path (str | Path | None): Optional output path for saving the figure.
         - metadata_filters: Metadata filters for selecting specific images.
         """
         # Filter the DataFrame according to the metadata filters provided
@@ -288,6 +292,7 @@ class JumpExplorer(BaseImageExplorer):
             figure_title = " | ".join(
                 f"{key}: {value}" for key, value in metadata_filters.items()
             )
-            plt.suptitle(figure_title, fontsize=16)
-        plt.tight_layout()
+            fig.suptitle(figure_title, fontsize=16)
+        fig.tight_layout()
+        self._save_figure(fig, save_path)
         plt.show()

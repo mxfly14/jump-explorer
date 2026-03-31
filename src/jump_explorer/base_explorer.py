@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Mapping
 
 import pandas as pd
@@ -38,6 +39,16 @@ class BaseImageExplorer:
             for col in title_metadata
             if col in self.metadata_columns
         )
+
+    @staticmethod
+    def _save_figure(fig, save_path: str | Path | None) -> None:
+        if save_path is None:
+            return
+        path = Path(save_path)
+        kwargs = {"bbox_inches": "tight"}
+        if path.suffix:
+            kwargs["format"] = path.suffix.lstrip(".")
+        fig.savefig(path, **kwargs)
 
     def _print_counts(self, df: pd.DataFrame) -> None:
         print(f"Number of {self.image_label}: {len(df)}")

@@ -192,6 +192,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         figsize_per_image: tuple[int, int] = (10, 7),
         normalize: str = "p1p99",
         suptitle: bool = True,
+        save_path: str | Path | None = None,
     ) -> None:
         if isinstance(image_ids, str):
             image_ids = [image_ids]
@@ -222,6 +223,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
             if suptitle:
                 fig.suptitle(str(image_id), fontsize=12)
             fig.tight_layout()
+            self._save_figure(fig, save_path)
             plt.show()
 
     def view_rgb6(
@@ -232,6 +234,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         figsize: tuple[int, int] = (6, 6),
         normalize: str = "p1p99",
         suptitle: bool = True,
+        save_path: str | Path | None = None,
     ) -> None:
         if isinstance(image_ids, str):
             image_ids = [image_ids]
@@ -259,6 +262,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
             if suptitle:
                 ax.set_title(str(image_id), fontsize=11)
             plt.tight_layout()
+            self._save_figure(fig, save_path)
             plt.show()
 
     def view_rgb6_grid(
@@ -271,6 +275,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         figsize: tuple[int, int] = (12, 12),
         normalize: str = "p1p99",
         title: str | None = None,
+        save_path: str | Path | None = None,
     ) -> None:
         image_ids = list(image_ids)
         n_img = len(image_ids)
@@ -316,6 +321,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         if title is not None:
             fig.suptitle(title, fontsize=14)
         fig.tight_layout(rect=(0, 0, 1, 0.96 if title else 1))
+        self._save_figure(fig, save_path)
         plt.show()
 
     def _print_counts(self, df: pd.DataFrame) -> None:
@@ -334,6 +340,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         title_metadata: list[str] | None = None,
         plot_channels: bool = False,
         normalize: str = "p1p99",
+        save_path: str | Path | None = None,
         **metadata_filters,
     ) -> None:
         if title_metadata is None:
@@ -381,6 +388,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
                 ax.set_title("Merged")
                 fig.suptitle(title, fontsize=12)
                 fig.tight_layout()
+                self._save_figure(fig, save_path)
                 plt.show()
             else:
                 merged = self._merge_channels(
@@ -390,7 +398,8 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
                 ax.imshow(merged)
                 ax.axis("off")
                 ax.set_title(title, fontsize=12)
-                plt.tight_layout()
+                fig.tight_layout()
+                self._save_figure(fig, save_path)
                 plt.show()
             count += 1
 
@@ -400,6 +409,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
         num_cols: int = 2,
         plot_title: bool = True,
         normalize: str = "p1p99",
+        save_path: str | Path | None = None,
         **metadata_filters,
     ) -> None:
         filtered_df = self.df
@@ -439,6 +449,7 @@ class Rxrx3CoreExplorer(BaseImageExplorer):
             figure_title = " | ".join(
                 f"{key}: {value}" for key, value in metadata_filters.items()
             )
-            plt.suptitle(figure_title, fontsize=16)
-        plt.tight_layout()
+            fig.suptitle(figure_title, fontsize=16)
+        fig.tight_layout()
+        self._save_figure(fig, save_path)
         plt.show()
